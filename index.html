@@ -1126,6 +1126,17 @@
       <span>Дизайн-концепт для портфоліо</span>
     </div>
   </footer>
+  <!-- КНОПКА «НАГОРУ» -->
+  <button
+    id="scroll-to-top"
+    type="button"
+    aria-label="Повернутися нагору"
+    class="fixed bottom-6 right-6 z-[100] w-12 h-12 rounded-xl glass-strong border border-white/20 text-white hover:text-limeaccent hover:border-limeaccent/70 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 hover:scale-110 active:scale-95 hover:shadow-[0_0_24px_rgba(185,244,40,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-limeaccent group"
+  >
+    <svg class="w-5 h-5 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5V4.5m0 0l-7 7m7-7l7 7" />
+    </svg>
+  </button>
 
   <!-- JS для мобільного/планшетного меню та фолбеку відео Hero -->
   <script>
@@ -1431,6 +1442,38 @@
       let rt;
       window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildMarquee, 200); });
       buildMarquee();
+
+      /* --- Кнопка «Нагору» (поява після скролу Hero) --- */
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    const heroScrollEl = document.getElementById('hero-scroll');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function handleScrollToTopVisibility() {
+      if (!scrollToTopBtn || !heroScrollEl) return;
+      
+      // Визначаємо, коли перший екран Hero повністю або майже повністю вийшов за межі viewport
+      const heroBottom = heroScrollEl.getBoundingClientRect().bottom;
+      const isPastHero = heroBottom <= 100 || window.scrollY > window.innerHeight;
+
+      if (isPastHero) {
+        scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+        scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    }
+
+    window.addEventListener('scroll', handleScrollToTopVisibility, { passive: true });
+    window.addEventListener('resize', handleScrollToTopVisibility);
+    handleScrollToTopVisibility();
+
+    scrollToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    });
     })();
   </script>
 </body>
